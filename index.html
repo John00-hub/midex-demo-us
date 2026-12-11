@@ -155,7 +155,7 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
 <section id="practice">
   <div class="wrap">
     <p class="sec-label">Practice Areas</p>
-    <h2>The work the chambers <em>takes.</em></h2>
+    <h2 id="workH">The work the chambers <em>takes.</em></h2>
     <p class="lead-text">Each area below is written for this firm. Tell us the real list and yours will read exactly right.</p>
     <div class="grid" id="grid"></div>
   </div>
@@ -166,7 +166,7 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     <div>
       <p class="sec-label">The Firm</p>
       <h2>Built on files that are <em>kept properly.</em></h2>
-      <p class="lead-text">Clients come back for two reasons: they were told the truth about their matter, and the paperwork was right the first time. That is what this page should say about the chambers.</p>
+      <p class="lead-text">Clients come back for two reasons: they were told the truth about their matter, and the paperwork was right the first time. That is what this page should say about the firm.</p>
       <div class="plist">
         <div><b>&#9670;</b><span>One counsel, one file, from first advice to judgment</span></div>
         <div><b>&#9670;</b><span>Documents checked before a client pays or signs</span></div>
@@ -208,7 +208,7 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
       </div>
       <div class="form-box" id="enquire">
         <h3>Request a consultation</h3>
-        <p class="hint">Fill this and it opens in WhatsApp, already written, so the chambers receives a complete message.</p>
+        <p class="hint" id="formHint">Fill this and it opens in WhatsApp, already written, so the chambers receives a complete message.</p>
         <form id="enq">
           <label for="n">Full name</label><input id="n" required placeholder="Your full name">
           <label for="p">Telephone</label><input id="p" type="tel" required placeholder="0803 ...">
@@ -313,6 +313,7 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     ? pick.slice(0,2).map(function(w){ return w[0].toUpperCase(); }).join('')
     : (pick.length === 1 ? pick[0].slice(0,2).toUpperCase() : 'CH');
   var place = city + (state ? ', ' + state : '');
+  var isUSWords = /^\+?1/.test(rawPhone) || /^\+?44/.test(rawPhone);
   var waMsg = 'Good day, I found ' + firm + ' online. I would like to speak with the chambers about a matter.';
   var waURL = hasPhone ? ('https://wa.me/' + phone + '?text=' + encodeURIComponent(waMsg)) : '#enquire';
 
@@ -342,11 +343,17 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     if(ct) ct.textContent = 'Call ' + PN;
     var wp = document.getElementById('waTop');
     if(wp) wp.textContent = 'Message on WhatsApp';
+    var w2 = document.getElementById('workH');
+    if(w2) w2.innerHTML = 'The work the firm <em>takes.</em>';
+    var fh = document.getElementById('formHint');
+    if(fh) fh.textContent = 'Fill this and it opens in WhatsApp, already written, so the firm receives a complete message.';
+    var w3 = document.getElementById('waPanel');
+    if(w3) w3.textContent = 'WhatsApp the firm';
   }
   if(hasPhone){ set('telBig', PN); set('telLink', PN); }
   else { set('telBig', 'Message on WhatsApp'); set('telLink', 'Message on WhatsApp'); }
-  set('addrBig', addr || ('Chambers, ' + place));
-  set('addrContact', addr || ('Chambers, ' + place));
+  set('addrBig', addr || ((isUSWords ? 'Office, ' : 'Chambers, ') + place));
+  set('addrContact', addr || ((isUSWords ? 'Office, ' : 'Chambers, ') + place));
   set('copyFoot', '© 2026 ' + firm);
   set('footText', firm + ' — legal practitioners in ' + place + '. Built as a concept preview for the firm.');
   set('panelTitle', 'Speak to ' + firm + ' today');
