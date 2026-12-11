@@ -137,7 +137,7 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     <div>
       <p class="eyebrow" id="eyebrow">Legal Practitioners &middot; Nigeria</p>
       <h1 id="h1">Counsel you can call, in the city where you <em>trade.</em></h1>
-      <p class="lede" id="lede">A working preview built in the firm's name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.</p>
+      <p class="lede" id="lede">A working preview built for this firm: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.</p>
       <div class="hero-actions">
         <a class="btn solid" href="#contact">Request a Consultation</a>
         <a class="btn wa" id="waTop" href="#">WhatsApp the Chambers</a>
@@ -333,9 +333,11 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
   var isUS = /^\+?1/.test(rawPhone);
   var isUK = /^\+?44/.test(rawPhone);
   if(isUS || isUK){
+    var h1 = document.getElementById('h1');
+    if(h1) h1.innerHTML = 'Counsel you can call, in the city where you <em>practice.</em>';
     set('lede', officeOnly
-      ? 'A working preview built in the firms name: the practice areas, the office, and a direct line to counsel. Everything here can be changed.'
-      : 'A working preview built in the firms name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.');
+      ? 'A working preview built for this firm: the practice areas, the office, and a direct line to counsel. Everything here can be changed.'
+      : 'A working preview built for this firm: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.');
     set('waLink', 'Message the firm');
     set('discNote', 'Sending an enquiry does not create an attorney and client relationship. Please do not send confidential documents until the firm confirms it can represent you.');
     set('speakH', '');
