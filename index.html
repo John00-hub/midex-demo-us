@@ -315,7 +315,11 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
   var place = city + (state ? ', ' + state : '');
   var isUSWords = /^\+?1/.test(rawPhone) || /^\+?44/.test(rawPhone);
   var waMsg = 'Good day, I found ' + firm + ' online. I would like to speak with the chambers about a matter.';
-  var waURL = hasPhone ? ('https://wa.me/' + phone + '?text=' + encodeURIComponent(waMsg)) : '#enquire';
+  // wa:1 means the number on record is the firm's office line, not a WhatsApp
+  // line. The buttons then place a call instead of opening a chat that would fail.
+  var waOff = (q.get('wa') === '0');
+  var officeOnly = hasPhone && waOff;
+  var waURL = (hasPhone && !waOff) ? ('https://wa.me/' + phone + '?text=' + encodeURIComponent(waMsg)) : '#enquire';
 
   function set(id, val){ var el = document.getElementById(id); if(el) el.textContent = val; }
   function href(id, val){ var el = document.getElementById(id); if(el) el.setAttribute('href', val); }
@@ -329,7 +333,9 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
   var isUS = /^\+?1/.test(rawPhone);
   var isUK = /^\+?44/.test(rawPhone);
   if(isUS || isUK){
-    set('lede', 'A working preview built in the firms name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.');
+    set('lede', officeOnly
+      ? 'A working preview built in the firms name: the practice areas, the office, and a direct line to counsel. Everything here can be changed.'
+      : 'A working preview built in the firms name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.');
     set('waLink', 'Message the firm');
     set('discNote', 'Sending an enquiry does not create an attorney and client relationship. Please do not send confidential documents until the firm confirms it can represent you.');
     set('speakH', '');
@@ -338,7 +344,7 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     var cl = document.getElementById('chambersLabel');
     if(cl) cl.textContent = 'Office';
     var pw = document.getElementById('waPanel');
-    if(pw) pw.textContent = 'WhatsApp the firm';
+    if(pw) pw.textContent = officeOnly ? 'Call the office' : 'WhatsApp the firm';
     var ct = document.getElementById('callTop');
     if(ct) ct.textContent = 'Call ' + PN;
     var wp = document.getElementById('waTop');
@@ -346,11 +352,15 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     var w2 = document.getElementById('workH');
     if(w2) w2.innerHTML = 'The work the firm <em>takes.</em>';
     var fh = document.getElementById('formHint');
-    if(fh) fh.textContent = 'Fill this and it opens in WhatsApp, already written, so the firm receives a complete message.';
+    if(fh) fh.textContent = officeOnly
+      ? 'Fill this and it arrives as a complete, already written message for the office line.'
+      : 'Fill this and it opens in WhatsApp, already written, so the firm receives a complete message.';
     var w3 = document.getElementById('waPanel');
-    if(w3) w3.textContent = 'WhatsApp the firm';
+    if(w3) w3.textContent = officeOnly ? 'Call the office' : 'WhatsApp the firm';
     var pt = document.getElementById('panelText');
-    if(pt) pt.textContent = "This enquiry form and every WhatsApp button on this page are already wired to the firm's own number. A client taps once and the message is written for them.";
+    if(pt) pt.textContent = officeOnly
+      ? "Every call button on this page is wired to the firm's own office line, and the enquiry form arrives as a written message. A client taps once and is through."
+      : "This enquiry form and every WhatsApp button on this page are already wired to the firm's own number. A client taps once and the message is written for them.";
   }
   if(hasPhone){ set('telBig', PN); set('telLink', PN); }
   else { set('telBig', 'Message on WhatsApp'); set('telLink', 'Message on WhatsApp'); }
@@ -375,8 +385,17 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
   var callLabel = hasPhone ? ('Call ' + PN) : 'WhatsApp us';
   if(document.getElementById('callTop')) document.getElementById('callTop').textContent = callLabel;
   if(document.getElementById('mCall')) document.getElementById('mCall').textContent = callLabel;
-  ['waTop','waLink','waPanel','mWa'].forEach(function(id){ href(id, waURL); });
-  document.getElementById('waTop').textContent = (isUS || isUK) ? 'Message on WhatsApp' : 'WhatsApp the Chambers';
+  if(officeOnly){
+    // No WhatsApp on record: the second action is a call, never a dead chat.
+    ['waTop','waLink','waPanel','mWa'].forEach(function(id){ href(id, telHref); });
+    document.getElementById('waTop').textContent = (isUS || isUK) ? 'Call the office' : 'Call the Chambers';
+    if(document.getElementById('mWa')) document.getElementById('mWa').textContent = 'Call office';
+    if(document.getElementById('waPanel')) document.getElementById('waPanel').textContent = 'Call the office';
+    set('waLink', 'Call the firm');
+  } else {
+    ['waTop','waLink','waPanel','mWa'].forEach(function(id){ href(id, waURL); });
+    document.getElementById('waTop').textContent = (isUS || isUK) ? 'Message on WhatsApp' : 'WhatsApp the Chambers';
+  }
 
   var defAreas = [
     ['Litigation','Civil and commercial claims, defences and appeals before the courts, carried through to enforcement of judgment.'],
@@ -407,6 +426,11 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
       + (area ? ' Area of law: ' + area + '.' : '') + (msg ? ' ' + msg : '');
     if(!hasPhone){
       note.textContent = 'Thank you, ' + name + '. Your enquiry is recorded. The chambers will reach you on ' + tel + '.';
+      f.reset();
+      return;
+    }
+    if(officeOnly){
+      note.textContent = 'Thank you, ' + name + '. Please call the office on ' + PN + ' with this enquiry so counsel sees it today.';
       f.reset();
       return;
     }
