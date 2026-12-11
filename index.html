@@ -349,6 +349,8 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     if(fh) fh.textContent = 'Fill this and it opens in WhatsApp, already written, so the firm receives a complete message.';
     var w3 = document.getElementById('waPanel');
     if(w3) w3.textContent = 'WhatsApp the firm';
+    var pt = document.getElementById('panelText');
+    if(pt) pt.textContent = "This enquiry form and every WhatsApp button on this page are already wired to the firm's own number. A client taps once and the message is written for them.";
   }
   if(hasPhone){ set('telBig', PN); set('telLink', PN); }
   else { set('telBig', 'Message on WhatsApp'); set('telLink', 'Message on WhatsApp'); }
