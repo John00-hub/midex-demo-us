@@ -137,14 +137,14 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
     <div>
       <p class="eyebrow" id="eyebrow">Legal Practitioners &middot; Nigeria</p>
       <h1 id="h1">Counsel you can call, in the city where you <em>trade.</em></h1>
-      <p class="lede" id="lede">A chambers portal built in the firm's name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.</p>
+      <p class="lede" id="lede">A working preview built in the firm's name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.</p>
       <div class="hero-actions">
         <a class="btn solid" href="#contact">Request a Consultation</a>
         <a class="btn wa" id="waTop" href="#">WhatsApp the Chambers</a>
       </div>
     </div>
     <div class="card">
-      <p class="lbl">Chambers</p>
+      <p class="lbl" id="chambersLabel">Chambers</p>
       <p class="tel" id="telBig">0800 000 0000</p>
       <p class="addr" id="addrBig">Office address, Nigeria</p>
       <a class="btn solid" id="callCard" href="#">Call Now</a>
@@ -198,13 +198,13 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
 <section class="contact" id="contact">
   <div class="wrap">
     <p class="sec-label">Contact</p>
-    <h2>Speak to the <em>chambers.</em></h2>
+    <h2 id="speakH">Speak to the <em>chambers.</em></h2>
     <div class="cg">
       <div>
         <div class="ci"><h4>Telephone</h4><p><a id="telLink" href="#">0800 000 0000</a></p></div>
         <div class="ci"><h4>WhatsApp</h4><p><a id="waLink" href="#">Message the chambers</a></p></div>
         <div class="ci"><h4>Office</h4><p id="addrContact">Office address</p></div>
-        <div class="ci small"><h4>Please note</h4><p>Sending an enquiry does not create a solicitor and client relationship. Please do not send confidential documents until the chambers confirms it can act for you.</p></div>
+        <div class="ci small"><h4>Please note</h4><p id="discNote">Sending an enquiry does not create a solicitor and client relationship. Please do not send confidential documents until the chambers confirms it can act for you.</p></div>
       </div>
       <div class="form-box" id="enquire">
         <h3>Request a consultation</h3>
@@ -327,7 +327,22 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
   // the phrase "chambers" is Nigerian; diaspora firms say practice or firm.
   var isUS = /^\+?1/.test(rawPhone);
   var isUK = /^\+?44/.test(rawPhone);
-  if(isUS || isUK){ set('nameTop', firm); }
+  if(isUS || isUK){
+    set('lede', 'A working preview built in the firms name: practice areas, the firm, and a direct line to counsel on WhatsApp. Everything here can be changed.');
+    set('waLink', 'Message the firm');
+    set('discNote', 'Sending an enquiry does not create an attorney and client relationship. Please do not send confidential documents until the firm confirms it can represent you.');
+    set('speakH', '');
+    var sh = document.getElementById('speakH');
+    if(sh) sh.innerHTML = 'Speak to the <em>firm.</em>';
+    var cl = document.getElementById('chambersLabel');
+    if(cl) cl.textContent = 'Office';
+    var pw = document.getElementById('waPanel');
+    if(pw) pw.textContent = 'WhatsApp the firm';
+    var ct = document.getElementById('callTop');
+    if(ct) ct.textContent = 'Call ' + PN;
+    var wp = document.getElementById('waTop');
+    if(wp) wp.textContent = 'Message on WhatsApp';
+  }
   if(hasPhone){ set('telBig', PN); set('telLink', PN); }
   else { set('telBig', 'Message on WhatsApp'); set('telLink', 'Message on WhatsApp'); }
   set('addrBig', addr || ('Chambers, ' + place));
